@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.home.camgrid'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.home.camgrid'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        ndk {
+            // TV boxes use ARM processors; skipping x86 keeps the APK smaller
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // VLC's playback engine (same engine as the VLC app that already works on your box)
+    implementation 'org.videolan.android:libvlc-all:3.6.0'
+}
